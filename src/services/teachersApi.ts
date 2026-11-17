@@ -3,7 +3,7 @@ import { db } from "./firebase";
 
 export async function fetchTeachers() {
   try {
-    const teachersRef = ref(db, "teachers");
+    const teachersRef = ref(db, "/");
     const snapshot = await get(teachersRef);
 
     if (snapshot.exists()) {
