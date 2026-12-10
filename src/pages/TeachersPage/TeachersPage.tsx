@@ -4,6 +4,8 @@ import { TeacherCard } from "../../components/TeacherCard/TeacherCard";
 import { type Teacher, type TeacherFiltersState } from "../../types/teacher";
 import styles from "./TeachersPage.module.css";
 import { TeachersFilters } from "../../components/TeachersFilters/TeachersFilters";
+import { Modal } from "../../components/Modal/Modal";
+import { BookingForm } from "../../components/BookingForm/BookingForm";
 
 const CARDS_PER_PAGE = 4;
 
@@ -12,6 +14,7 @@ export const TeachersPage: React.FC = () => {
   const [visibleCount, setVisibleCount] = useState<number>(CARDS_PER_PAGE);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedTeacher, setSelectedTeacher] = useState<Teacher | null>(null);
 
   const [filters, setFilters] = useState<TeacherFiltersState>({
     language: "",
@@ -105,7 +108,11 @@ export const TeachersPage: React.FC = () => {
       ) : (
         <div className={styles.teachersList}>
           {displayedTeachers.map((teacher) => (
-            <TeacherCard key={teacher.id} teacher={teacher} />
+            <TeacherCard
+              key={teacher.id}
+              teacher={teacher}
+              onBookLesson={setSelectedTeacher}
+            />
           ))}
         </div>
       )}
@@ -115,6 +122,20 @@ export const TeachersPage: React.FC = () => {
           Load more
         </button>
       )}
+
+      <Modal
+        isOpen={Boolean(selectedTeacher)}
+        onClose={() => setSelectedTeacher(null)}
+        title="Book trial lesson"
+        subtitle="Our experienced tutor will assess your current language level, discuss your learning goals, and tailor the lesson to your needs."
+      >
+        {selectedTeacher && (
+          <BookingForm
+            teacher={selectedTeacher}
+            onSuccessClose={() => setSelectedTeacher(null)}
+          />
+        )}
+      </Modal>
     </div>
   );
 };
