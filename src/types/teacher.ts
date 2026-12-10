@@ -11,4 +11,15 @@ export interface Teacher {
   lesson_info: string;
   experience: string;
   conditions: string[];
+  reviews?: {
+    reviewer_name: string;
+    reviewer_rating: number;
+    comment: string;
+  }[];
+}
+
+export interface TeacherFiltersState {
+  language: string;
+  level: string;
+  maxPrice: number | "";
 }

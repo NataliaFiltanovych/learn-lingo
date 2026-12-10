@@ -1,89 +1,74 @@
 .teacherCard {
   display: flex;
-  background-color: var(--white);
-  border-radius: 24px;
+  align-items: flex-start;
+  gap: 24px;
   padding: 24px;
-  gap: 48px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  position: relative;
+  border-radius: 24px;
+  background-color: var(--white);
 }
 
-.teacherAvatarWrapper {
+.avatarWrapper {
   position: relative;
   width: 120px;
   height: 120px;
   flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid var(--accent-color);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.teacherAvatar {
+.avatar {
   width: 100%;
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--accent-color);
-  padding: 2px;
 }
 
-.onlineIndicator {
+.onlineDot {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   width: 12px;
   height: 12px;
+  border-radius: 50%;
   background-color: #38cd3e;
   border: 2px solid var(--white);
-  border-radius: 50%;
 }
 
-.teacherInfo {
-  flex-grow: 1;
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topRow {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.languagesLabel {
-  font-size: 16px;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.teacherName {
-  font-size: 24px;
-  color: var(--text-main);
-  font-weight: 500;
-  margin: 4px 0 0 0;
-}
-
-.teacherDetails {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 16px;
-  color: var(--text-main);
-}
-
-.teacherDetails li {
-  line-height: 1.5;
-}
-
-.teacherDetails strong {
-  color: var(--text-muted);
-}
-
-.teacherSidebar {
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  align-items: flex-end;
-  min-width: 200px;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
 }
 
-.teacherStats {
+.label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.stats {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 16px;
   font-size: 16px;
   font-weight: 500;
@@ -94,18 +79,118 @@
   color: #38cd3e;
 }
 
-.bookLessonBtn {
-  background-color: var(--accent-color);
-  color: var(--white);
-  border: none;
-  border-radius: 12px;
-  padding: 14px 32px;
+.metaList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 24px;
   font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+  font-weight: 500;
+  color: var(--text-main);
 }
 
-.bookLessonBtn:hover {
+.metaLabel {
+  color: var(--text-muted);
+}
+
+.underlined {
+  text-decoration: underline;
+}
+
+.readMoreBtn {
+  margin-top: 16px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-main);
+  text-decoration: underline;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.readMoreBtn:hover {
+  color: var(--accent-hover);
+}
+
+.expandedBlock {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.experience {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reviewItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.reviewerName {
+  color: var(--text-muted);
+}
+
+.reviewRating {
+  color: var(--text-main);
+}
+
+.reviewComment {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.levelsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.levelBadge {
+  padding: 8px 12px;
+  border-radius: 35px;
+  border: 1px solid rgba(18, 20, 23, 0.2);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.bookBtn {
+  margin-top: 32px;
+  padding: 16px 48px;
+  border-radius: 12px;
+  border: none;
+  background-color: var(--accent-color);
+  color: var(--text-main);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.bookBtn:hover {
   background-color: var(--accent-hover);
 }

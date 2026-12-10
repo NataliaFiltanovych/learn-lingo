@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { fetchTeachers } from "../../services/teachersApi";
 import { TeacherCard } from "../../components/TeacherCard/TeacherCard";
-import { type Teacher } from "../../types/teacher";
+import { type Teacher, type TeacherFiltersState } from "../../types/teacher";
 import styles from "./TeachersPage.module.css";
+import { TeachersFilters } from "../../components/TeachersFilters/TeachersFilters";
 
 const CARDS_PER_PAGE = 4;
 
@@ -11,6 +12,57 @@ export const TeachersPage: React.FC = () => {
   const [visibleCount, setVisibleCount] = useState<number>(CARDS_PER_PAGE);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+
+  const [filters, setFilters] = useState<TeacherFiltersState>({
+    language: "",
+    level: "",
+    maxPrice: "",
+  });
+
+  const availableLanguages = useMemo(() => {
+    const set = new Set<string>();
+    teachers.forEach((t) => t.languages?.forEach((lang) => set.add(lang)));
+    return Array.from(set).sort();
+  }, [teachers]);
+
+  const availableLevels = useMemo(() => {
+    const set = new Set<string>();
+    teachers.forEach((t) => t.levels?.forEach((lvl) => set.add(lvl)));
+    return Array.from(set);
+  }, [teachers]);
+
+  const availablePrices = useMemo(() => {
+    const set = new Set<number>();
+    teachers.forEach((t) => {
+      if (typeof t.price_per_hour === "number") set.add(t.price_per_hour);
+    });
+    return Array.from(set).sort((a, b) => a - b);
+  }, [teachers]);
+
+  const filteredTeachers = useMemo(() => {
+    return teachers.filter((teacher) => {
+      const matchesLanguage =
+        !filters.language || teacher.languages?.includes(filters.language);
+      const matchesLevel =
+        !filters.level || teacher.levels?.includes(filters.level);
+      const matchesPrice =
+        filters.maxPrice === "" || teacher.price_per_hour <= filters.maxPrice;
+
+      return matchesLanguage && matchesLevel && matchesPrice;
+    });
+  }, [teachers, filters]);
+
+  const handleFilterChange = (nextFilters: TeacherFiltersState) => {
+    setFilters(nextFilters);
+    setVisibleCount(CARDS_PER_PAGE);
+  };
+
+  const handleResetFilters = () => {
+    setFilters({ language: "", level: "", maxPrice: "" });
+    setVisibleCount(CARDS_PER_PAGE);
+  };
+
+  const displayedTeachers = filteredTeachers.slice(0, visibleCount);
 
   useEffect(() => {
     async function loadData() {
@@ -35,17 +87,30 @@ export const TeachersPage: React.FC = () => {
   if (loading) return <div className={styles.loader}>Loading...</div>;
   if (error) return <div className={styles.errorMessage}>{error}</div>;
 
-  const displayedTeachers = teachers.slice(0, visibleCount);
-
   return (
     <div className={`${styles.teachersPage} container`}>
-      <div className={styles.teachersList}>
-        {displayedTeachers.map((teacher) => (
-          <TeacherCard key={teacher.id} teacher={teacher} />
-        ))}
-      </div>
+      <TeachersFilters
+        filters={filters}
+        languages={availableLanguages}
+        levels={availableLevels}
+        prices={availablePrices}
+        onChange={handleFilterChange}
+        onReset={handleResetFilters}
+      />
 
-      {visibleCount < teachers.length && (
+      {displayedTeachers.length === 0 ? (
+        <p className={styles.emptyMessage}>
+          No teachers match the selected filters.
+        </p>
+      ) : (
+        <div className={styles.teachersList}>
+          {displayedTeachers.map((teacher) => (
+            <TeacherCard key={teacher.id} teacher={teacher} />
+          ))}
+        </div>
+      )}
+
+      {visibleCount < filteredTeachers.length && (
         <button className={styles.loadMoreBtn} onClick={handleLoadMore}>
           Load more
         </button>
