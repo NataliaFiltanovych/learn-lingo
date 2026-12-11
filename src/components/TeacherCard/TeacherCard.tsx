@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { type Teacher } from "../../types/teacher";
+import { useFavorites } from "../../context/useFavorites";
 import styles from "./TeacherCard.module.css";
 
 interface TeacherCardProps {
@@ -12,9 +13,15 @@ export const TeacherCard: React.FC<TeacherCardProps> = ({
   onBookLesson,
 }) => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const favorite = isFavorite(teacher.id);
 
   const handleToggleExpand = () => {
     setIsExpanded((prev) => !prev);
+  };
+
+  const handleHeartClick = () => {
+    void toggleFavorite(teacher);
   };
 
   return (
@@ -124,6 +131,24 @@ export const TeacherCard: React.FC<TeacherCardProps> = ({
           </button>
         )}
       </div>
+
+      <button
+        type="button"
+        onClick={handleHeartClick}
+        aria-label={
+          favorite
+            ? "Remove teacher from favorites"
+            : "Add teacher to favorites"
+        }
+        aria-pressed={favorite}
+        className={`${styles.heartBtn} ${
+          favorite ? styles.heartBtnActive : ""
+        }`}
+      >
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 22.3l-1.6-1.45C5.7 15.7 2 12.35 2 8.2 2 4.85 4.65 2.2 8 2.2c1.9 0 3.75.9 4.95 2.3C14.15 3.1 16 2.2 17.9 2.2c3.35 0 6 2.65 6 6 0 4.15-3.7 7.5-9.4 12.65L13 22.3z" />
+        </svg>
+      </button>
     </article>
   );
 };

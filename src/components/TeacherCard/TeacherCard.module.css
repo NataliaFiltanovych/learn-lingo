@@ -194,3 +194,35 @@
 .bookBtn:hover {
   background-color: var(--accent-hover);
 }
+
+.heartBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: var(--text-main, #121417);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.heartBtn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.heartBtn:hover {
+  transform: scale(1.06);
+}
+
+.heartBtnActive {
+  color: var(--accent-color, #f4c550);
+}
+
+.heartBtnActive svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
