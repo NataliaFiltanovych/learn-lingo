@@ -13,9 +13,9 @@ export default function HomePage() {
               <span className={styles.titleHighlight}>language</span> tutors
             </h1>
             <p className={styles.description}>
-              Embark on an exciting language journey with expert tutors. Elevate
-              your language proficiency to new heights by connecting with highly
-              qualified and experienced tutors.
+              Embark on an Exciting Language Journey with Expert Language
+              Tutors: Elevate your language proficiency to new heights by
+              connecting with highly qualified and experienced tutors.
             </p>
             <Link to="/teachers" className={styles.getStartedBtn}>
               Get started
